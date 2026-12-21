@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; media-src blob: 'self'; object-src 'none'; base-uri 'none'">
+<meta name="theme-color" content="#FFF5F6">
+<title>Chinwag</title>
+<link rel="icon" href="../favicon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="demo-bar" id="demo-bar" hidden>Demo with a scripted tutor and one conversation: ordering at a café in Spanish. Nothing is sent to an AI, and changes stay in this tab. <a href="../">About Chinwag</a></div>
+
+<section id="login" class="login" hidden>
+  <img src="../logo.svg" alt="Chinwag" width="200" height="50">
+  <form id="login-form">
+    <label>Password <input type="password" id="login-password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">Sign in</button>
+    <p class="error" id="login-error" role="alert"></p>
+  </form>
+</section>
+
+<div id="shell" class="shell" hidden>
+  <nav class="side" aria-label="Main">
+    <a class="brand" href="#/practise"><img src="../logo.svg" alt="Chinwag" width="150" height="38"></a>
+    <a href="#/practise" data-nav="practise">Practise</a>
+    <a href="#/phrases" data-nav="phrases">Saved phrases</a>
+    <a href="#/settings" data-nav="settings">Settings</a>
+    <span class="biz-name" id="biz-name"></span>
+  </nav>
+  <main id="main" tabindex="-1"></main>
+</div>
+
+<p class="toast" id="toast" role="status" hidden></p>
+<script src="../shared/engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# Lets "Deploy to Render" set up Chinwag in a few clicks. Your practice history is kept
+# on a disk, which needs one of Render's paid plans.
+services:
+  - type: web
+    name: chinwag
+    runtime: node
+    plan: starter
+    buildCommand: echo "Nothing to build"
+    startCommand: node server.mjs
+    healthCheckPath: /health
+    disk:
+      name: chinwag-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: CHINWAG_PASSWORD
+        generateValue: true
+      - key: CHINWAG_SECRET
+        generateValue: true
+      - key: CHINWAG_DATA_DIR
+        value: /var/data
+      - key: CHINWAG_TRUST_PROXY
+        value: "1"
+      - key: CHINWAG_AI_KEY
+        sync: false
+      - key: CHINWAG_OPENAI_KEY
+        sync: false

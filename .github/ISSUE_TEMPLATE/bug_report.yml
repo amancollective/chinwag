@@ -1,0 +1,33 @@
+name: Something's broken
+description: Chinwag isn't doing what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what did you see instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where?
+      options:
+        - Talking (the microphone and speech recognition)
+        - The tutor's replies and corrections
+        - Scenarios and levels
+        - Spoken replies (voices)
+        - Running it on a server
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: What happened
+      description: Say which language and browser you used and what went wrong. Paste the line you said and what the tutor answered, if it helps. Never paste your API key. Remove anything private first.
+  - type: input
+    id: setup
+    attributes:
+      label: Browser, device or system
+      placeholder: e.g. Render, Docker, my own Mac
